@@ -75,6 +75,22 @@
     $$(".skill,.project").forEach(function (a) { io2.observe(a); });
   } else { anims.forEach(function (a) { a.classList.add("in"); }); $$(".skill").forEach(function (a) { a.classList.add("in"); }); }
 
+  /* Interactive education milestones */
+  var milestones = $$("#timeline li[role='button']");
+  milestones.forEach(function (item) {
+    function toggleMilestone() {
+      var active = item.classList.toggle("is-active");
+      item.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    item.addEventListener("click", toggleMilestone);
+    item.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleMilestone();
+      }
+    });
+  });
+
   /* Counters */
   function count(el) {
     var tg = +el.dataset.target || 0, sf = el.dataset.suffix || "";
